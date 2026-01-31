@@ -24,6 +24,8 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import { CreditsBadge } from '../../components/payments';
+import { useCredits } from '../../contexts/CreditsContext';
 import { leadsService } from '../../services/leads.service';
 import { ToastContainer, useToast } from '../../components/ui/Toast';
 import type { 
@@ -78,6 +80,9 @@ export const SearchPage: React.FC = () => {
   
   // Toast
   const { toasts, addToast, dismissToast } = useToast();
+  
+  // Credits context - to refresh credits after unlock and show upgrade modal
+  const { credits: globalCredits, refreshCredits, setShowUpgradeModal } = useCredits();
   
   const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -271,6 +276,9 @@ export const SearchPage: React.FC = () => {
           duration: 3000
         });
         
+        // Refresh credits in header and dropdown
+        refreshCredits();
+        
         loadHistory();
       }
     } catch (err) {
@@ -394,12 +402,7 @@ export const SearchPage: React.FC = () => {
           </div>
         </div>
         <div className="search-header-right">
-          {previewData && (
-            <div className="search-credits-badge">
-              <Coins size={16} />
-              <span>{previewData.credits_balance ?? 0} credits</span>
-            </div>
-          )}
+          <CreditsBadge variant="header" />
           <div className="search-tabs-inline">
             <button 
               className={`search-tab-btn ${activeTab === 'new-search' ? 'active' : ''}`}
@@ -611,14 +614,24 @@ export const SearchPage: React.FC = () => {
                   {/* Unlock Controls */}
                   {(() => {
                     const available = previewData?.available_to_unlock || 0;
-                    const credits = previewData?.credits_balance ?? 0;
+                    const credits = globalCredits; // Use global credits from context for real-time updates
                     const batchSizes = previewData?.unlock_batches || [25, 50, 75, 100];
                     const minBatchSize = Math.min(...batchSizes);
                     const showUnlockAll = available > 0 && available < minBatchSize;
                     const showBatchSelector = available >= minBatchSize;
+                    const hasNoCredits = credits <= 0;
                     const maxUnlockable = Math.min(available, credits);
 
                     if (available <= 0) return null;
+
+                    // Handle unlock click - show upgrade modal if no credits
+                    const handleUnlockClick = () => {
+                      if (hasNoCredits) {
+                        setShowUpgradeModal(true);
+                      } else {
+                        handleUnlock();
+                      }
+                    };
 
                     return (
                       <div className="unlock-controls-inline">
@@ -627,13 +640,13 @@ export const SearchPage: React.FC = () => {
                             {batchSizes.map(size => {
                               const disabledDueToAvailable = size > available;
                               const disabledDueToCredits = size > credits;
-                              const isDisabled = isUnlocking || disabledDueToAvailable || disabledDueToCredits;
+                              const isDisabled = isUnlocking || disabledDueToAvailable || (disabledDueToCredits && !hasNoCredits);
                               
                               return (
                                 <button
                                   key={size}
-                                  className={`batch-btn-sm ${selectedBatchSize === size ? 'active' : ''}`}
-                                  onClick={() => setSelectedBatchSize(size)}
+                                  className={`batch-btn-sm ${selectedBatchSize === size ? 'active' : ''} ${hasNoCredits ? 'no-credits' : ''}`}
+                                  onClick={() => !hasNoCredits && setSelectedBatchSize(size)}
                                   disabled={isDisabled}
                                   title={disabledDueToCredits && !disabledDueToAvailable 
                                     ? `Need ${size} credits`
@@ -651,14 +664,24 @@ export const SearchPage: React.FC = () => {
                           <span className="unlock-hint">Only {available} available</span>
                         )}
                         <Button 
-                          variant="primary" 
-                          onClick={handleUnlock}
+                          variant="primary"
+                          onClick={handleUnlockClick}
                           isLoading={isUnlocking}
-                          disabled={isUnlocking || maxUnlockable <= 0}
-                          className="unlock-btn-compact"
+                          disabled={isUnlocking}
+                          className={`unlock-btn-compact ${hasNoCredits ? 'needs-credits' : ''}`}
+                          title={hasNoCredits ? 'Click to add credits' : undefined}
                         >
-                          <Unlock size={14} />
-                          Unlock {Math.min(selectedBatchSize, available, credits)}
+                          {hasNoCredits ? (
+                            <>
+                              <Coins size={14} />
+                              Add Credits to Unlock
+                            </>
+                          ) : (
+                            <>
+                              <Unlock size={14} />
+                              Unlock {Math.min(selectedBatchSize, available, credits)}
+                            </>
+                          )}
                         </Button>
                       </div>
                     );

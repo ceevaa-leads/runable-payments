@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { CreditsProvider } from './contexts/CreditsContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { LoginPage } from './pages/auth/LoginPage';
@@ -13,6 +14,8 @@ import { ContactEmailsPage } from './pages/contacts/ContactEmailsPage';
 import { InboxPage } from './pages/inbox/InboxPage';
 import { BusinessesPage } from './pages/businesses/BusinessesPage';
 import { CampaignsPage } from './pages/campaigns/CampaignsPage';
+import { PaymentSuccessPage } from './pages/payments/PaymentSuccessPage';
+import { PaymentCancelPage } from './pages/payments/PaymentCancelPage';
 import './styles/index.css';
 
 const queryClient = new QueryClient({
@@ -29,35 +32,55 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
-          <BrowserRouter>
-            <Routes>
-              {/* Public Routes */}
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/signup" element={<SignupPage />} />
-              
-              {/* Protected Routes with Dashboard Layout */}
-              <Route
-                element={
-                  <ProtectedRoute>
-                    <DashboardLayout />
-                  </ProtectedRoute>
-                }
-              >
-                <Route path="/search" element={<SearchPage />} />
-                <Route path="/leads" element={<LeadsPage />} />
-                <Route path="/inbox" element={<InboxPage />} />
-                <Route path="/businesses" element={<BusinessesPage />} />
-                <Route path="/campaigns" element={<CampaignsPage />} />
-                <Route path="/performance" element={<DashboardHome />} />
-                <Route path="/dashboard/contacts/:contactId/emails" element={<ContactEmailsPage />} />
-              </Route>
-              
-              {/* Default redirects */}
-              <Route path="/" element={<Navigate to="/login" replace />} />
-              <Route path="/dashboard" element={<Navigate to="/search" replace />} />
-              <Route path="*" element={<Navigate to="/login" replace />} />
-            </Routes>
-          </BrowserRouter>
+          <CreditsProvider>
+            <BrowserRouter>
+              <Routes>
+                {/* Public Routes */}
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/signup" element={<SignupPage />} />
+                
+                {/* Payment Result Pages (Protected but outside Dashboard) */}
+                <Route
+                  path="/payment/success"
+                  element={
+                    <ProtectedRoute>
+                      <PaymentSuccessPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/payment/cancel"
+                  element={
+                    <ProtectedRoute>
+                      <PaymentCancelPage />
+                    </ProtectedRoute>
+                  }
+                />
+                
+                {/* Protected Routes with Dashboard Layout */}
+                <Route
+                  element={
+                    <ProtectedRoute>
+                      <DashboardLayout />
+                    </ProtectedRoute>
+                  }
+                >
+                  <Route path="/search" element={<SearchPage />} />
+                  <Route path="/leads" element={<LeadsPage />} />
+                  <Route path="/inbox" element={<InboxPage />} />
+                  <Route path="/businesses" element={<BusinessesPage />} />
+                  <Route path="/campaigns" element={<CampaignsPage />} />
+                  <Route path="/performance" element={<DashboardHome />} />
+                  <Route path="/dashboard/contacts/:contactId/emails" element={<ContactEmailsPage />} />
+                </Route>
+                
+                {/* Default redirects */}
+                <Route path="/" element={<Navigate to="/login" replace />} />
+                <Route path="/dashboard" element={<Navigate to="/search" replace />} />
+                <Route path="*" element={<Navigate to="/login" replace />} />
+              </Routes>
+            </BrowserRouter>
+          </CreditsProvider>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>
