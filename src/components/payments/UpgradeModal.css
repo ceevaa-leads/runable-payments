@@ -1,0 +1,287 @@
+.upgrade-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.upgrade-modal {
+  position: relative;
+  background: var(--card-bg, #ffffff);
+  border-radius: 24px;
+  max-width: 1100px;
+  width: 100%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+/* Only enable scrolling on smaller screens where content might overflow */
+@media (max-height: 800px) {
+  .upgrade-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--bg-secondary, #f3f4f6);
+  border: none;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  color: var(--text-secondary, #6b7280);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.modal-close-btn:hover {
+  background: var(--bg-tertiary, #e5e7eb);
+  color: var(--text-primary, #111827);
+}
+
+.upgrade-modal-header {
+  text-align: center;
+  padding: 32px 40px 20px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.header-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, var(--primary-color, #6366f1) 0%, #8b5cf6 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.upgrade-modal-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  margin: 0 0 8px 0;
+}
+
+.upgrade-modal-header p {
+  font-size: 1rem;
+  color: var(--text-secondary, #6b7280);
+  margin: 0;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Current Plan Banner Styles */
+.current-plan-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 24px;
+  font-size: 0.875rem;
+  color: var(--primary-color, #6366f1);
+}
+
+.current-plan-banner strong {
+  font-weight: 600;
+}
+
+.current-plan-banner .plan-credits {
+  padding-left: 8px;
+  margin-left: 8px;
+  border-left: 1px solid rgba(99, 102, 241, 0.3);
+  color: var(--text-secondary, #6b7280);
+}
+
+.current-plan-banner.expired {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #d97706;
+}
+
+.current-plan-banner.free-tier {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #059669;
+}
+
+.current-plan-banner svg {
+  flex-shrink: 0;
+}
+
+.upgrade-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 40px 0;
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  color: #dc2626;
+  font-size: 0.875rem;
+}
+
+.upgrade-modal-body {
+  padding: 24px 40px;
+}
+
+.plans-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color, #e5e7eb);
+  border-top-color: var(--primary-color, #6366f1);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.plans-loading p {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.875rem;
+}
+
+.no-plans {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  justify-items: center;
+}
+
+.upgrade-modal-footer {
+  padding: 16px 40px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+  text-align: center;
+}
+
+.secure-payment-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-tertiary, #9ca3af);
+  margin: 0;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .upgrade-modal {
+  background: var(--card-bg, #1f2937);
+}
+
+[data-theme="dark"] .modal-close-btn {
+  background: var(--bg-secondary, #374151);
+  color: var(--text-secondary, #9ca3af);
+}
+
+[data-theme="dark"] .modal-close-btn:hover {
+  background: var(--bg-tertiary, #4b5563);
+  color: var(--text-primary, #f9fafb);
+}
+
+[data-theme="dark"] .upgrade-modal-header {
+  border-color: var(--border-color, #374151);
+}
+
+[data-theme="dark"] .upgrade-modal-header h2 {
+  color: var(--text-primary, #f9fafb);
+}
+
+[data-theme="dark"] .current-credits-badge {
+  background: var(--bg-secondary, #374151);
+}
+
+[data-theme="dark"] .upgrade-modal-footer {
+  border-color: var(--border-color, #374151);
+}
+
+[data-theme="dark"] .current-plan-banner {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+[data-theme="dark"] .current-plan-banner .plan-credits {
+  color: var(--text-secondary, #9ca3af);
+}
+
+[data-theme="dark"] .current-plan-banner.expired {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(249, 115, 22, 0.15) 100%);
+}
+
+[data-theme="dark"] .current-plan-banner.free-tier {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .upgrade-modal {
+    border-radius: 16px;
+    margin: 10px;
+  }
+
+  .upgrade-modal-header {
+    padding: 32px 24px 20px;
+  }
+
+  .upgrade-modal-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .upgrade-modal-body {
+    padding: 24px;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upgrade-modal-footer {
+    padding: 16px 24px;
+  }
+}

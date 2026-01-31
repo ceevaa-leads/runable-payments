@@ -11,6 +11,8 @@ export const API_CONFIG = {
   dashboardBaseUrl: import.meta.env.VITE_XANO_DASHBOARD_API_URL || 'https://xvbw-gmwd-n88y.m2.xano.io/api:r3nwZox8',
   // Campaigns API group
   campaignsBaseUrl: import.meta.env.VITE_XANO_CAMPAIGNS_API_URL || 'https://xvbw-gmwd-n88y.m2.xano.io/api:yczRp3UK',
+  // Payments API group (Stripe integration)
+  paymentsBaseUrl: import.meta.env.VITE_XANO_PAYMENTS_API_URL || 'https://xvbw-gmwd-n88y.m2.xano.io/api:XrDj_ReQ',
   // Default base URL (auth)
   baseUrl: import.meta.env.VITE_XANO_API_URL || 'https://xvbw-gmwd-n88y.m2.xano.io/api:uQIHqxbu',
   endpoints: {

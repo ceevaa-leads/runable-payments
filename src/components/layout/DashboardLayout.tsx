@@ -18,7 +18,9 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
+import { useCredits } from '../../contexts/CreditsContext';
 import { Logo } from '../Logo';
+import { UpgradeModal, CreditsBadge } from '../payments';
 
 interface DashboardLayoutProps {
   children?: React.ReactNode;
@@ -27,6 +29,7 @@ interface DashboardLayoutProps {
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { credits, currentPlan, showUpgradeModal, setShowUpgradeModal } = useCredits();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
@@ -152,7 +155,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                     <span className="dropdown-user-email">{user?.email}</span>
                   </div>
                 </div>
-                <div className="account-dropdown-divider" />
+                {/* Credits & Plan Badge - clickable to open upgrade modal */}
+                <div className="account-dropdown-plan">
+                  <CreditsBadge 
+                    variant="dropdown" 
+                    onClick={() => setAccountMenuOpen(false)}
+                  />
+                </div>
                 <a 
                   href={`mailto:support@ceevaa.ai?subject=${encodeURIComponent(`${user?.account_id} - Support Request - <Provide an issue subject>`)}&body=${encodeURIComponent(`Hello Team,\n\nIssue: <Explain your issue here>\nScreenshot: <Provide any screenshots if available>\n\nRegards,\n${user?.first_name || ''}`)}`}
                   className="account-dropdown-item"
@@ -213,6 +222,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
           onClick={() => setSidebarOpen(false)}
         />
       )}
+
+      {/* Upgrade Modal */}
+      <UpgradeModal
+        isOpen={showUpgradeModal}
+        onClose={() => setShowUpgradeModal(false)}
+        currentCredits={credits}
+        currentPlan={currentPlan}
+      />
     </div>
   );
 };
