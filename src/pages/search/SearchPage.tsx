@@ -620,7 +620,6 @@ export const SearchPage: React.FC = () => {
                     const showUnlockAll = available > 0 && available < minBatchSize;
                     const showBatchSelector = available >= minBatchSize;
                     const hasNoCredits = credits <= 0;
-                    const maxUnlockable = Math.min(available, credits);
 
                     if (available <= 0) return null;
 
